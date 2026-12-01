@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Misión clasificada: Cumple de Cris</title>
+  <meta name="description" content="Has sido reclutado para una misión secreta. Acepta si te atreves.">
+  <meta property="og:title" content="🔒 MISIÓN CLASIFICADA">
+  <meta property="og:description" content="Has sido reclutado para una misión secreta. Acepta si te atreves.">
+  <meta name="theme-color" content="#07070f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt"></div>
+  <button id="mute" class="mute" aria-label="Silenciar">🔊</button>
+
+  <main id="app">
+
+    <!-- 0. INICIO -->
+    <section id="boot" class="scene active">
+      <div class="boot-inner">
+        <div class="stamp">TOP SECRET</div>
+        <p class="boot-small">TRANSMISIÓN ENTRANTE</p>
+        <h1 class="pixel boot-title">ARCHIVO<br>#0503</h1>
+        <p class="boot-small blink">Usa auriculares o sube el volumen</p>
+        <button id="startBtn" class="btn big">▶ ABRIR ARCHIVO</button>
+        <button id="shortcutBtn" class="link hidden">Ya completé la misión: ir a confirmar</button>
+      </div>
+    </section>
+
+    <!-- 1. TRÁILER -->
+    <section id="trailer" class="scene">
+      <div class="bar top"></div>
+      <div class="trailer-stage">
+        <p id="trailerLine" class="trailer-line"></p>
+      </div>
+      <div class="bar bottom"></div>
+      <button id="skipTrailer" class="skip">SALTAR ▶▶</button>
+    </section>
+
+    <!-- 2. TERMINAL -->
+    <section id="terminal" class="scene">
+      <div class="term-header"><span>●</span><span>●</span><span>●</span> tarta@base:~</div>
+      <div id="termOut" class="term-out"></div>
+      <form id="nameForm" class="term-input hidden" autocomplete="off">
+        <span class="prompt">&gt;</span>
+        <input id="nameInput" maxlength="30" placeholder="escribe tu nombre" enterkeyhint="send">
+        <button class="btn small" type="submit">OK</button>
+      </form>
+      <button id="acceptBtn" class="btn hidden">ACEPTAR MISIÓN</button>
+    </section>
+
+    <!-- 3. HISTORIA RPG -->
+    <section id="story" class="scene rpg">
+      <div class="level-banner pixel" id="storyBanner">CAPÍTULO 1 · LA INFILTRACIÓN</div>
+      <div class="inventory pixel" id="inventory">INVENTARIO: vacío</div>
+      <div class="portrait-wrap"><canvas id="portrait" width="128" height="128"></canvas></div>
+      <div class="dialog">
+        <div class="speaker pixel" id="speaker"></div>
+        <p class="dtext" id="dtext"></p>
+        <div class="choices" id="choices"></div>
+      </div>
+    </section>
+
+    <!-- 4. ACERTIJO -->
+    <section id="cipher" class="scene rpg">
+      <div class="level-banner pixel">NIVEL 1 · EL MENSAJE CIFRADO</div>
+      <p class="intro">T.A.R.T.A. ha cifrado un mensaje. Cada letra se ha desplazado en el alfabeto. Mueve el dial hasta que se pueda leer.</p>
+      <div class="cipher-box">
+        <div class="label">INTERCEPTADO</div>
+        <div id="cipherText" class="cipher-text bad"></div>
+        <div class="label">DESCIFRADO</div>
+        <div id="decodedText" class="cipher-text good"></div>
+      </div>
+      <div class="dial">
+        <button class="btn small" id="dialMinus">◀</button>
+        <div class="dial-val pixel">DIAL <span id="dialVal">0</span></div>
+        <button class="btn small" id="dialPlus">▶</button>
+      </div>
+      <input type="range" id="dialRange" min="0" max="25" value="0">
+      <button id="cipherCheck" class="btn">ESTE ES EL MENSAJE</button>
+      <p id="cipherHint" class="hint"></p>
+    </section>
+
+    <!-- 5. MINIJUEGO -->
+    <section id="game" class="scene rpg">
+      <div class="level-banner pixel">NIVEL 2 · LA SALA DE SERVIDORES</div>
+      <div class="game-wrap">
+        <canvas id="gameCanvas" width="320" height="420"></canvas>
+        <div id="gameOverlay" class="overlay">
+          <p class="ov-title pixel" id="ovTitle">INSTRUCCIONES</p>
+          <div id="ovText" class="ov-text"></div>
+          <button id="gameStart" class="btn">EMPEZAR</button>
+        </div>
+      </div>
+      <p class="hint small">Desliza el dedo o usa las flechas</p>
+    </section>
+
+    <!-- 6. JEFE FINAL -->
+    <section id="boss" class="scene rpg">
+      <div class="level-banner pixel">NIVEL 3 · JEFE FINAL</div>
+      <div class="boss-top">
+        <canvas id="bossCanvas" width="160" height="160"></canvas>
+        <div class="boss-info">
+          <div class="pixel boss-name">T.A.R.T.A.</div>
+          <div class="hp"><div id="hpFill" class="hp-fill"></div></div>
+          <p id="bossTalk" class="boss-talk">"Demuestra que conoces a Cris, humano."</p>
+        </div>
+      </div>
+      <div class="dialog">
+        <div class="speaker pixel" id="qNum">PREGUNTA 1</div>
+        <p class="dtext" id="qText"></p>
+        <div class="choices" id="qChoices"></div>
+      </div>
+    </section>
+
+    <!-- 7. REVELACIÓN -->
+    <section id="reveal" class="scene">
+      <canvas id="confetti"></canvas>
+      <div class="poster">
+        <p class="pixel small-cap">MISIÓN COMPLETADA</p>
+        <p class="presents">T.A.R.T.A. PRODUCTIONS PRESENTA</p>
+        <h1 class="pixel poster-title">CRIS<br>CUMPLE <span id="ageBig">23</span></h1>
+        <p class="tagline">Este marzo, la fiesta no es opcional.</p>
+        <div class="facts">
+          <div><span>📅</span><b id="fFecha"></b></div>
+          <div><span>🕘</span><b id="fHora"></b></div>
+          <div><span>📍</span><b id="fLugar"></b></div>
+          <div><span>🕶️</span><b id="fDress"></b></div>
+        </div>
+        <div class="countdown" id="countdown"></div>
+        <div class="credits" id="credits"></div>
+        <button id="toForm" class="btn big">CONFIRMAR ASISTENCIA</button>
+        <p class="hint small" id="deadline"></p>
+      </div>
+    </section>
+
+    <!-- 8. FORMULARIO -->
+    <section id="form" class="scene">
+      <form id="rsvp" class="rsvp" autocomplete="off">
+        <p class="pixel form-title">INFORME DEL AGENTE</p>
+
+        <label>Nombre en clave (o el de verdad)
+          <input id="fName" required maxlength="40">
+        </label>
+
+        <div class="field">
+          <span class="flabel">¿Vienes?</span>
+          <div class="yesno" id="yesno">
+            <button type="button" class="btn yes" data-v="si">SÍ, AHÍ ESTARÉ</button>
+            <button type="button" class="btn no" id="noBtn" data-v="no">NO PUEDO</button>
+          </div>
+          <p class="hint" id="noTaunt"></p>
+        </div>
+
+        <div id="extraFields">
+          <label>¿Traes acompañante?
+            <select id="fPlus">
+              <option value="0">Voy solo/a</option>
+              <option value="1">+1</option>
+              <option value="2">+2</option>
+              <option value="3">+3</option>
+            </select>
+          </label>
+          <label>Una canción para la playlist
+            <input id="fSong" maxlength="80" placeholder="Artista - canción">
+          </label>
+        </div>
+
+        <label>Mensaje para Cris
+          <textarea id="fMsg" rows="3" maxlength="400" placeholder="Felicidades, dedicatoria, amenazas..."></textarea>
+        </label>
+
+        <button type="submit" class="btn big" id="sendBtn">ENVIAR POR WHATSAPP</button>
+        <p class="hint" id="formErr"></p>
+      </form>
+    </section>
+
+    <!-- 9. FIN -->
+    <section id="done" class="scene">
+      <div class="boot-inner">
+        <h1 class="pixel" id="doneTitle">TRANSMISIÓN LISTA</h1>
+        <p id="doneText" class="done-text"></p>
+        <a id="waAgain" class="btn big" target="_blank" rel="noopener">ABRIR WHATSAPP</a>
+        <button id="replay" class="link">Volver a jugar</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
